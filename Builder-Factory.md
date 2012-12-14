@@ -4,7 +4,7 @@ A Builder Factory is a method for creating a pojobuilder instance with default v
 /**
 * This is a builder factory that creates a new OrderBuilder with some default values.
 */
-public static OrderBulder $Order() {
+public static OrderBuilder $Order() {
     return new OrderBuilder().withId( 100L).withItems( new ArrayList<Item>());
 }
 ```
