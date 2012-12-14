@@ -1,3 +1,4 @@
 Welcome to the pojobuilder wiki!
 
-I am sorry, this wiki is still empty.
+## Best Practices
+* A [[Builder Factory]] is a method for creating a pojobuilder instance with default values.
