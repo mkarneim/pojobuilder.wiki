@@ -9,6 +9,8 @@ public static OrderBuilder $Order() {
     return new OrderBuilder().withDate( new Date()).withItems( new ArrayList<Item>());
 }
 ```
+The '$'-Sign is just a handy naming convention to distinguish builder related methods and instances.
+
 From your application code you could use the factory method like this:
 ```java
     Order anOrder = $Order().withId( 100).build();
