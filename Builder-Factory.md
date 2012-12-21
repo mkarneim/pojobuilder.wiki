@@ -5,12 +5,12 @@ A Builder Factory is a method for creating a pojobuilder instance with default v
 * This is a builder factory that creates a new OrderBuilder with some default values.
 */
 public static OrderBuilder $Order() {
-    return new OrderBuilder().withId( 100L).withItems( new ArrayList<Item>());
+    return new OrderBuilder().withDate( new Date()).withItems( new ArrayList<Item>());
 }
 ```
 From your application code you could use the factory method like this:
 ```java
-    Customer aCustomer = ...
-    Order order = $Order().withCustomer( aCustomer).build();
+    Order anOrder = $Order().withId( 100).build();
 ```
 
+As result you will get 'anOrder' with id:=100, date:=(today) and items:=(an empty list).
