@@ -11,7 +11,9 @@ Invoice invoice = new InvoiceBuilder()
         .build())
     .build();
 ```
-How to do this?
+The above example is taken from Nat Pryce at http://www.natpryce.com/articles/000714.html.
+
+### How to do this?
 
 Instead of annotating the pojo classes with ``@GeneratePojoBuilder`` you can annotate **factory methods**, and add builder instances as property parameters:
 ```java
