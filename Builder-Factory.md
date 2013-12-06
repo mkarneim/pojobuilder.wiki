@@ -1,4 +1,4 @@
-A Builder Factory is a method for creating a pojobuilder instance with default values.
+A Builder Factory is a method for **creating a pojobuilder** instance **with default values**.
 
 For example, given the pojo class ```Order.java``` looks like this:
 ```java
