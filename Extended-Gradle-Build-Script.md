@@ -1,3 +1,4 @@
+(This example has been provided by [Andi Schmid](https://github.com/aaschmid).)
 
 This further example completely distinguish between code generation tasks as well as its produced ```*Builder.(java|class)``` files 
 and other sources and/or classes. Furthermore it sets up dependencies between ```main```, ```pojobuilder```and ```test``` ```SourceSets```: 
