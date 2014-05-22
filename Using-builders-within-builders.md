@@ -7,9 +7,8 @@ Invoice invoice = new InvoiceBuilder()
             .withStreet("221b Baker Street")
             .withCity("London")
             .withPostCode("NW1 3RX")
-            .build())
-        .build())
-    .build();
+        )
+    ).build();
 ```
 The above example is taken from Nat Pryce at http://www.natpryce.com/articles/000714.html.
 
