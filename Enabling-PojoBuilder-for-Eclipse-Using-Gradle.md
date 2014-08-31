@@ -1,5 +1,7 @@
 This script improves the output of the Gradle 'eclipse' plugin.
 
+It automatically adds the PojoBuilder code generator to the "Java Compiler / Annotation Processing / Factory Path" tree node.
+
 ```groovy
 apply plugin: 'java'
 apply plugin: 'eclipse'
