@@ -1,3 +1,5 @@
+This script improves the output of the Gradle 'eclipse' plugin.
+
 ```groovy
 apply plugin: 'java'
 apply plugin: 'eclipse'
@@ -54,3 +56,5 @@ eclipseJdt {
   doLast { clos*.run() }
 }
 ```
+
+Just invoke it with ```gradle cleanEclipse eclipse```.
