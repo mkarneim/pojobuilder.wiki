@@ -20,9 +20,11 @@ public interface Builder<P> {
 }
 ```
 
-Then tell PB that the generated pojo builders should implement it:
+Then tell PB that the generated pojo builders should implement it, and that it should use it for building properties as well:
 ```java
-@GeneratePojoBuilder(withBuilderInterface = Builder.class, withBuilderProperties = true)
+@GeneratePojoBuilder(
+  withBuilderInterface = Builder.class,
+  withBuilderProperties = true)
 public class Recipient {
   ...
 ```
