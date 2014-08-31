@@ -13,36 +13,21 @@ Invoice invoice = new InvoiceBuilder()
 The above example is taken from Nat Pryce at http://www.natpryce.com/articles/000714.html.
 
 ### How to do this?
-
-Instead of annotating the pojo classes with ``@GeneratePojoBuilder`` you can annotate **factory methods**, and add builder instances as property parameters:
+Create a Builder interface with a generic build() method:
 ```java
-public class PojoFactory {
-    
-    @GeneratePojoBuilder
-    public static Address createAddress() {
-        return new Address();
-    }   
-    
-    @GeneratePojoBuilder
-    public static Recipient createRecipient( AddressBuilder address) {
-        Recipient result = new Recipient();
-        if ( address != null) {
-            result.address = address.build();
-        }
-        return result;
-    }
-    
-    @GeneratePojoBuilder
-    public static Invoice createInvoice( RecipientBuilder recipient) {
-        Invoice result = new Invoice();
-        if ( recipient != null) {
-            result.recipient = recipient.build();
-        }
-        return result ;
-    }
+public interface Builder<P> {
+  P build();
 }
 ```
-Now you have the choice to define the pojo's properties using
+
+Then tell PB that the generated pojo builders should implement it:
+```java
+@GeneratePojoBuilder(withBuilderInterface = Builder.class, withBuilderProperties = true)
+public class Recipient {
+  ...
+```
+See [Builder.java] (https://github.com/mkarneim/pojobuilder/blob/master/src/testdata/java/samples/Builder.java), [Recipient.java] (https://github.com/mkarneim/pojobuilder/blob/master/src/testdata/java/samples/Recipient.java), and [Address.java] (https://github.com/mkarneim/pojobuilder/blob/master/src/testdata/java/samples/Address.java) for more information.
+
+Now you have the choice to define the pojo's properties using either
 * the concrete values
 * or by using builder instances.
- 
