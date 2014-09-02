@@ -21,7 +21,8 @@ configurations {
 
 dependencies {
     codeGeneration 'net.karneim:pojobuilder:3.0.0'
-    compile group: 'net.karneim', name: 'pojobuilder', version: '3.0.0', classifier: 'annotations'
+    compile group: 'net.karneim', name: 'pojobuilder', version: '3.0.0', 
+      classifier: 'annotations'
     testCompile 'org.assertj:assertj-core:1.6.1'
     testCompile 'org.hamcrest:hamcrest-core:1.3'
     testCompile 'junit:junit:4.11'
@@ -29,7 +30,9 @@ dependencies {
 compileJava.classpath += configurations.codeGeneration
 
 eclipse {
-  jdt.file.withProperties { it['org.eclipse.jdt.core.compiler.processAnnotations'] = 'enabled' }
+  jdt.file.withProperties { 
+    it['org.eclipse.jdt.core.compiler.processAnnotations'] = 'enabled'
+  }
 }
 
 eclipseJdt {
@@ -40,7 +43,10 @@ eclipseJdt {
     fp.withWriter {
       new groovy.xml.MarkupBuilder(it).factorypath() {
       	configurations.codeGeneration.each {
-          factorypathentry(kind:'EXTJAR', id:it, enabled:true, runInBatchMode:false)
+          factorypathentry(kind:'EXTJAR', 
+                           id:it, 
+                           enabled:true, 
+                           runInBatchMode:false)
         }
       }
     }
