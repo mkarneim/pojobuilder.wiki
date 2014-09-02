@@ -21,8 +21,12 @@ configurations {
 
 dependencies {
     codeGeneration 'net.karneim:pojobuilder:3.0.0'
-    compile configurations.codeGeneration
+    compile group: 'net.karneim', name: 'pojobuilder', version: '3.0.0', classifier: 'annotations'
+    testCompile 'org.assertj:assertj-core:1.6.1'
+    testCompile 'org.hamcrest:hamcrest-core:1.3'
+    testCompile 'junit:junit:4.11'
 }
+compileJava.classpath += configurations.codeGeneration
 
 eclipse {
   jdt.file.withProperties { it['org.eclipse.jdt.core.compiler.processAnnotations'] = 'enabled' }
