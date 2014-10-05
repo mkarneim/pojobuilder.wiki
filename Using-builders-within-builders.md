@@ -13,7 +13,7 @@ Invoice invoice = new InvoiceBuilder()
 The above example is taken from Nat Pryce at http://www.natpryce.com/articles/000714.html.
 
 ### How to do this?
-Create a Builder interface with a generic build() method:
+Create a Builder interface with a generic ```build()``` method:
 ```java
 public interface Builder<P> {
   P build();
