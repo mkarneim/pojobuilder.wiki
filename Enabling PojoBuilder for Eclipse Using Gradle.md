@@ -10,9 +10,6 @@ ext { aptDir='.apt_generated' }
 
 repositories {
     mavenCentral()
-    maven {
-	    url "https://oss.sonatype.org/content/repositories/releases"
-    }
 }
 
 configurations {
