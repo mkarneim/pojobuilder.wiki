@@ -29,4 +29,7 @@ public void testSendOrder() {
 }
 ```
 
-For an example of the bases of such a DSL please have a look at [DslTest.java](http://github.com/mkarneim/pojobuilder/blob/master/src/testdata/java/samples/dsl/DslTest.java).
+For an example of the bases of such a DSL please have a look at
+* [DslTest.java](http://github.com/mkarneim/pojobuilder/blob/master/src/testdata/java/sample/dsl/DslTest.java).
+* [Dsl.java](http://github.com/mkarneim/pojobuilder/blob/master/src/testdata/java/samples/dsl/DslBase.java)
+* [DslBase.java](https://github.com/mkarneim/pojobuilder/blob/master/src/testdata/java/samples/dsl/Dsl.java)
