@@ -33,7 +33,9 @@ eclipse {
 
 tasks.eclipseJdt {
   doFirst {
-    def aptPrefs = file("${eclipseSettingsDir}/org.eclipse.jdt.apt.core.prefs")
+    def aptPrefs = file(eclipseSettingsDir+
+       "/org.eclipse.jdt.apt.core.prefs"
+    )
     aptPrefs.parentFile.mkdirs()
     
     aptPrefs.text = """\
@@ -46,7 +48,12 @@ tasks.eclipseJdt {
     file('.factorypath').withWriter {
       new groovy.xml.MarkupBuilder(it).'factorypath' {
         project.configurations.codeGeneration.each { dep->
-          factorypathentry(kind:'EXTJAR', id:dep.absolutePath, enabled:true, runInBatchMode:false)
+          factorypathentry(
+            kind:'EXTJAR',
+            id:dep.absolutePath,
+            enabled:true,
+            runInBatchMode:false
+          )
         }
       }
     }
