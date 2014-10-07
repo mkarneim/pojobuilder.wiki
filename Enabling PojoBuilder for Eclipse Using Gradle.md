@@ -6,7 +6,10 @@ It automatically adds the PojoBuilder code generator to the "Java Compiler / Ann
 apply plugin: 'java'
 apply plugin: 'eclipse'
 
-ext { aptDir='.apt_generated' }
+ext { 
+  aptDir='.apt_generated'
+  eclipseSettingsDir = file('.settings')
+}
 
 repositories {
     mavenCentral()
