@@ -28,37 +28,26 @@ eclipse {
   }
 }
 
-eclipseJdt {
-  def clos = []
-  def fp = file('.factorypath')
-  outputs.file fp
-  clos += {
-    fp.withWriter {
-      new groovy.xml.MarkupBuilder(it).factorypath() {
-      	configurations.codeGeneration.each {
-          factorypathentry(kind:'EXTJAR', 
-                           id:it, 
-                           enabled:true, 
-                           runInBatchMode:false)
+tasks.eclipseJdt {
+  doFirst {
+    def aptPrefs = file("${eclipseSettingsDir}/org.eclipse.jdt.apt.core.prefs")
+    aptPrefs.parentFile.mkdirs()
+    
+    aptPrefs.text = """\
+    eclipse.preferences.version=1
+    org.eclipse.jdt.apt.aptEnabled=true
+    org.eclipse.jdt.apt.genSrcDir=${eclipseAptFolder}
+    org.eclipse.jdt.apt.reconcileEnabled=true
+    """.stripIndent()
+  
+    file('.factorypath').withWriter {
+      new groovy.xml.MarkupBuilder(it).'factorypath' {
+        project.configurations.codeGeneration.each { dep->
+          factorypathentry(kind:'EXTJAR', id:dep.absolutePath, enabled:true, runInBatchMode:false)
         }
       }
     }
   }
-  def prefs = { name, contents ->
-    def f = file(".settings/$name")
-    clos += {
-      f.text = contents.stripMargin()
-    }
-    outputs.file f
-  }
-  prefs 'org.eclipse.jdt.apt.core.prefs', """\
-     |eclipse.preferences.version=1
-     |org.eclipse.jdt.apt.aptEnabled=true
-     |org.eclipse.jdt.apt.genSrcDir=${aptDir}
-     |org.eclipse.jdt.apt.processorOptions/
-     |org.eclipse.jdt.apt.reconcileEnabled=true
-     |"""
-  doLast { clos*.run() }
 }
 ```
 
