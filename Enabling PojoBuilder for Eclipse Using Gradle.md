@@ -7,7 +7,7 @@ apply plugin: 'java'
 apply plugin: 'eclipse'
 
 ext { 
-  eclipseAptFolder='.apt_generated'
+  eclipseAptFolder = '.apt_generated'
   eclipseSettingsDir = file('.settings')
 }
 
