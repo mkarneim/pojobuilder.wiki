@@ -7,10 +7,16 @@ This is how such a test could look like:
 public void testSendOrder() {
   // Given:
   User user = database().insert(some($User()));  
-  database().insert(some($listOf($Product().withId(1), $Product().withId(2))));
+  database().insert(some($listOf(
+    $Product().withId(1), 
+    $Product().withId(2)
+  )));
   
   OrderRequest request = some($OrderRequest()
-     .withItems($listOf($Item().withArticleId(1), $Item().withArticleId(2))));
+     .withItems($listOf(
+        $Item().withArticleId(1),
+         $Item().withArticleId(2)
+  )));
 
   // When:
   OrderResponse response = client().withCredentialsFrom(user).send(request);
