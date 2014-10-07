@@ -15,7 +15,7 @@ public void testSendOrder() {
   OrderRequest request = some($OrderRequest()
      .withItems($listOf(
         $Item().withArticleId(1),
-         $Item().withArticleId(2)
+        $Item().withArticleId(2)
   )));
 
   // When:
