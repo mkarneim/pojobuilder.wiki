@@ -33,9 +33,7 @@ eclipse {
 
 tasks.eclipseJdt {
   doFirst {
-    def aptPrefs = file(eclipseSettingsDir+
-       "/org.eclipse.jdt.apt.core.prefs"
-    )
+    def aptPrefs = file("${eclipseSettingsDir}/org.eclipse.jdt.apt.core.prefs")
     aptPrefs.parentFile.mkdirs()
     
     aptPrefs.text = """\
