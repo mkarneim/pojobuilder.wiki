@@ -35,10 +35,10 @@ repositories {
 }
 
 dependencies {
-    codeGeneration 'net.karneim:pojobuilder:3.0.0'
+    codeGeneration 'net.karneim:pojobuilder:3.+'
 
-    compile 'net.karneim:pojobuilder:3.0.0:annotations'
-    testCompile 'junit:junit:4.11'
+    compile 'net.karneim:pojobuilder:3.+:annotations'
+    testCompile 'junit:junit:4.+'
 }
 
 clean << {
