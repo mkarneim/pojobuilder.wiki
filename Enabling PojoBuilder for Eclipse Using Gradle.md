@@ -20,8 +20,8 @@ configurations {
 }
 
 dependencies {
-    codeGeneration 'net.karneim:pojobuilder:3.1.1'
-    compile 'net.karneim:pojobuilder:3.1.1:annotations'
+    codeGeneration 'net.karneim:pojobuilder:3.+'
+    compile 'net.karneim:pojobuilder:3.+:annotations'
 }
 compileJava.classpath += configurations.codeGeneration
 
