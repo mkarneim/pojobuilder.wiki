@@ -17,7 +17,7 @@ If you need to keep the generated sources in a specific directory outside of the
     <dependency>
       <groupId>net.karneim</groupId>
       <artifactId>pojobuilder</artifactId>
-      <version>3.1.1</version>
+      <version>[3.1.1,)</version>
       <scope>provided</scope>
     </dependency>
   </dependencies>
