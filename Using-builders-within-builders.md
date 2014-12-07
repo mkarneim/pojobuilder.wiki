@@ -1,14 +1,14 @@
 This is how it looks like to use builders within builders:
 ```java
 Invoice invoice = new InvoiceBuilder()
-    .withRecipient(new RecipientBuilder()
-        .withName("Sherlock Holmes")
-        .withAddress(new AddressBuilder()
-            .withStreet("221b Baker Street")
-            .withCity("London")
-            .withPostCode("NW1 3RX")
-        )
-    ).build();
+  .withRecipient(new RecipientBuilder()
+    .withName("Sherlock Holmes")
+    .withAddress(new AddressBuilder()
+      .withStreet("221b Baker Street")
+      .withCity("London")
+      .withPostCode("NW1 3RX")
+    )
+  ).build();
 ```
 This example is taken from Nat Pryce at http://www.natpryce.com/articles/000714.html.
 
@@ -20,7 +20,7 @@ public interface Builder<P> {
 }
 ```
 
-Then add the following two directives to the `@GeneratePojoBuilder` annotation in your code:
+Then add the following two directives to the `@GeneratePojoBuilder` annotations:
 ```java
 @GeneratePojoBuilder(
   withBuilderInterface = Builder.class,
@@ -29,6 +29,8 @@ public class Recipient {
   ...
 ```
 This tells PB that the generated `RecipientBuilder` should implement the `Builder` interface, and that it should add `with` methods for every property which accept `Builder` instances.
+
+Repeat this for every pojo in your code.
 
 See [Builder.java] (https://github.com/mkarneim/pojobuilder/blob/master/src/testdata/java/samples/Builder.java), [Recipient.java] (https://github.com/mkarneim/pojobuilder/blob/master/src/testdata/java/samples/Recipient.java), and [Address.java] (https://github.com/mkarneim/pojobuilder/blob/master/src/testdata/java/samples/Address.java) for more information.
 
