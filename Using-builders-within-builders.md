@@ -20,7 +20,7 @@ public interface Builder<P> {
 }
 ```
 
-Then add the following two directives to the `@GeneratePojoBuilder` annotations:
+Then add the following two directives to the `@GeneratePojoBuilder` annotation:
 ```java
 @GeneratePojoBuilder(
   withBuilderInterface = Builder.class,
