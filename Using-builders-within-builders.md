@@ -1,4 +1,4 @@
-Imagine you want to use builders within other builders:
+This is how it looks like to use builders within builders:
 ```java
 Invoice invoice = new InvoiceBuilder()
     .withRecipient(new RecipientBuilder()
@@ -10,17 +10,17 @@ Invoice invoice = new InvoiceBuilder()
         )
     ).build();
 ```
-The above example is taken from Nat Pryce at http://www.natpryce.com/articles/000714.html.
+This example is taken from Nat Pryce at http://www.natpryce.com/articles/000714.html.
 
 ### How to do this?
-Create a Builder interface with a generic ```build()``` method:
+Create a `Builder` interface with a generic `build()` method like this:
 ```java
 public interface Builder<P> {
   P build();
 }
 ```
 
-Then tell PB that the generated pojo builders should implement it, and that it should use it for building properties as well:
+Then add the following two directives to the `@GeneratePojoBuilder` annotation in your code:
 ```java
 @GeneratePojoBuilder(
   withBuilderInterface = Builder.class,
@@ -28,8 +28,11 @@ Then tell PB that the generated pojo builders should implement it, and that it s
 public class Recipient {
   ...
 ```
+This tells PB that the generated `RecipientBuilder` should implement the `Builder` interface, and that it should add `with` methods for every property which accept `Builder` instances.
+
 See [Builder.java] (https://github.com/mkarneim/pojobuilder/blob/master/src/testdata/java/samples/Builder.java), [Recipient.java] (https://github.com/mkarneim/pojobuilder/blob/master/src/testdata/java/samples/Recipient.java), and [Address.java] (https://github.com/mkarneim/pojobuilder/blob/master/src/testdata/java/samples/Address.java) for more information.
 
-Now you have the choice to define the pojo's properties using either
-* the concrete values
+After that you have the choice to set the pojo's properties using either
+* the concrete value objects
 * or by using builder instances.
+
