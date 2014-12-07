@@ -13,7 +13,8 @@ public class Order {
 If you want to build an instance of 'Order' with default values for 'date' and 'items', add the following factory method to some application utility class: 
 ```java
 /**
-* This is a builder factory that creates a new OrderBuilder with some default values.
+* This is a builder factory that creates a new OrderBuilder
+* with some default values.
 */
 public static OrderBuilder $Order() {
   return new OrderBuilder()
