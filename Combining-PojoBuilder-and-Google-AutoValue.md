@@ -40,7 +40,10 @@ Finally you can use the generated builder to create instances of `Animal`:
     int numberOfLegs = 4;
 
     // When:
-    Animal act = new AnimalBuilder().withName(name).withNumberOfLegs(numberOfLegs).build();
+    Animal act = new AnimalBuilder()
+      .withName(name)
+      .withNumberOfLegs(numberOfLegs)
+    .build();
 
     // Then:
     assertThat(act.getName()).isEqualTo(name);
