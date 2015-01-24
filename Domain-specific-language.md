@@ -1,4 +1,4 @@
-PojoBuilder is a powerful tool that helps you to write readable and robust **automated tests**.
+PojoBuilder is a powerful tool that helps you to write test data factories used for readable and robust **automated tests**.
 
 This is how such a test could look like:
 
@@ -30,6 +30,6 @@ public void testSendOrder() {
 ```
 
 For an example of the basis of such a DSL please have a look at
-* [TestDslTest.java](http://github.com/mkarneim/pojobuilder/blob/master/src/testdata/java/samples/dsl/TestDslTest.java).
 * [TestDataFactory.java](http://github.com/mkarneim/pojobuilder/blob/master/src/testdata/java/samples/dsl/TestDataFactory.java)
 * [TestDslBase.java](https://github.com/mkarneim/pojobuilder/blob/master/src/testdata/java/samples/dsl/TestDslBase.java)
+* [TestDslTest.java](http://github.com/mkarneim/pojobuilder/blob/master/src/testdata/java/samples/dsl/TestDslTest.java).
