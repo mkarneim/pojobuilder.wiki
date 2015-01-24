@@ -1,4 +1,4 @@
-PojoBuilder is a powerful tool that helps you to write test data factories used for readable and robust **automated tests**.
+PojoBuilder is a powerful tool that helps you to write **test data factories** used for readable and robust **automated tests**.
 
 This is how such a test could look like:
 
