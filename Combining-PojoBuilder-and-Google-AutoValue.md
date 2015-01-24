@@ -1,6 +1,6 @@
 This is a example that shows how to use PojoBuilder in conjunction with [Google AutoValue](https://github.com/google/auto/tree/master/value), which is an Immutable value-type code generator for Java.
 
-I have taken the [Animal example](https://github.com/google/auto/tree/master/value#in-examplejava) from the AutoValue page, removed the outer class called `Example` (just for simplicity), and added the `@GeneratePojoBuilder` annotation above the `create` method:
+I have taken the [Animal example](https://github.com/google/auto/tree/master/value#in-examplejava) from the AutoValue page, removed the outer class called `Example` (just for simplicity), and added the `@GeneratePojoBuilder` annotation on top of the `create` method:
 
 ```java
 @AutoValue
