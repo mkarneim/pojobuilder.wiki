@@ -7,7 +7,7 @@ This is how such a test could look like:
 public void testSendOrder() {
   // Given:
   User user = database().insert(a($User()));  
-  database().insert(some($listOf(
+  database().insert(a($listOf(
     $Product().withId(1), 
     $Product().withId(2)
   )));
