@@ -16,7 +16,7 @@ public abstract class Animal {
 }
 ```
 
-Optionally, if you rely on PB's `copy` method feature, you have to make the getter method names match the Java Beans convention and rename them like this:
+Optionally, if you rely on PB's `copy` method feature, you have to make the getter method names match the Java Beans naming convention and rename them like this:
 ```java
 @AutoValue
 public abstract class Animal {
