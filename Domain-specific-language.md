@@ -6,13 +6,13 @@ This is how such a test could look like:
 @Test
 public void testSendOrder() {
   // Given:
-  User user = database().insert(some($User()));  
+  User user = database().insert(a($User()));  
   database().insert(some($listOf(
     $Product().withId(1), 
     $Product().withId(2)
   )));
   
-  OrderRequest request = some($OrderRequest()
+  OrderRequest request = an($OrderRequest()
      .withItems($listOf(
         $Item().withArticleId(1),
         $Item().withArticleId(2)
