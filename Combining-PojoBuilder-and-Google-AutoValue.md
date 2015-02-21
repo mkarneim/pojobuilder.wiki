@@ -31,7 +31,7 @@ public abstract class Animal {
 }
 ```
 
-Finally you can use the generated builder to create instances of `Animal`:
+Finally, you can use the generated builder to create instances of `Animal`:
 ```java
   @Test
   public void testCanCreateAnimalUsingBuilder() {
