@@ -94,3 +94,23 @@ public class Contact {
 ```
 This generates a builder having only `firstname`, `surname`, and `email` as properties, but not `skills` and `notes`.
 
+### Common Pittfalls
+#### Mandatory Properties
+You might wonder why your builder has some properties even if you've excluded them all (using `excludeProperties = "*"` for example).
+
+This happens if your pojo has some *mandatory properties*. These are properties that are used as parameters in the pojo's constructor (or the factory method).
+In this case PojoBuilder will not exclude them from the generated builder.
+
+```java
+public class Contact {
+  public String firstname;
+  public String surname;
+  public String email;
+
+  @GeneratePojoBuilder(excludeProperties = "*")
+  public Contact(String surname) {
+    this.surname = surname;
+  }
+}
+```
+This generates a builder having only `surname`, but not `firstname` and `email`.
