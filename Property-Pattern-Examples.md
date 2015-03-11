@@ -53,7 +53,8 @@ This generates a builder having only `firstname` and `surname` as properties, bu
 #### Combining Inclusion and Exclusion
 Of course you could also combine inclusion and exclusion.
 ```java
-@GeneratePojoBuilder(includeProperties = "*name", excludeProperties = "middlename")
+@GeneratePojoBuilder(includeProperties = "*name", 
+  excludeProperties = "middlename")
 public class Contact {
   public String firstname;
   public String middlename;
