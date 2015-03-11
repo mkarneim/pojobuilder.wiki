@@ -114,3 +114,25 @@ public class Contact {
 }
 ```
 This generates a builder having only `surname`, but not `firstname` and `email`.
+
+#### Omitting Packages
+When you use the type pattern, please make sure to fully qualify all types, or use an asterisk to shorten the package name. Leaving out the packages will otherwise not lead to the expected result.
+
+For example, this will **not exclude** anything:
+```java
+@GeneratePojoBuilder(excludeProperties = "*:String")
+public class Contact {
+  public String firstname;
+  public String surname;
+  public String email;
+}
+```
+Instead use this:
+```java
+@GeneratePojoBuilder(excludeProperties = "*:java.lang.String")
+public class Contact {
+  public String firstname;
+  public String surname;
+  public String email;
+}
+```
