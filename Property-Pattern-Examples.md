@@ -5,6 +5,7 @@ The syntax of the property pattern is
 `<name pattern>[:<type pattern>]`
 
 where `<name pattern>` and `<type pattern>` are used to match the property's name and type.
+The type pattern is optional.
 The pattern syntax is some poor-man's regex allowing an asterisk `*` to match any character.
 
 For example:
