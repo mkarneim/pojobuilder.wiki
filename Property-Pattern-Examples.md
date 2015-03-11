@@ -16,7 +16,7 @@ And
 
 Here are some more examples that show how to use the property pattern.
 
-#### Explicit Inclusion
+#### Enumerating Property Names
 Enumerate the property names to define which properties to include explicitly.
 ```java
 @GeneratePojoBuilder(includeProperties = {"firstname","surname"})
@@ -28,7 +28,7 @@ public class Contact {
 ```
 This generates a builder having only `firstname` and `surname` as properties, but not `email`.
 
-#### Explicit Inclusion with Wildcards
+#### Using Wildcards
 ```java
 @GeneratePojoBuilder(includeProperties = "*name")
 public class Contact {
@@ -65,7 +65,7 @@ public class Contact {
 ```
 This generates a builder having only `firstname` and `surname` as properties, but not `middlename` and `email`.
 
-#### Matching Types Exclusion
+#### Exclusion by Type
 Use the optional type pattern to match properties by type:
 
 ```java
@@ -80,8 +80,8 @@ public class Contact {
 ```
 This generates a builder having only `firstname`, `surname`, and `email` as properties, but not `skills` and `notes`.
 
-#### Matching Types Inclusions
-This also works with inclusion.
+#### Inclusion by Type
+The type pattern also works with inclusion, of course.
 
 ```java
 @GeneratePojoBuilder(includeProperties = "*:java.lang.String")
@@ -99,7 +99,7 @@ This generates a builder having only `firstname`, `surname`, and `email` as prop
 #### Mandatory Properties
 You might wonder why your builder has some properties even if you've excluded them all (using `excludeProperties = "*"` for example).
 
-This happens if your pojo has some *mandatory properties*. These are properties that are used as parameters in the pojo's constructor (or the factory method).
+This can happen if your pojo has some *mandatory properties*. These are properties that are used as parameters in the pojo's constructor (or the factory method).
 In this case PojoBuilder will not exclude them from the generated builder.
 
 ```java
@@ -119,7 +119,7 @@ This generates a builder having only `surname`, but not `firstname` and `email`.
 #### Omitting Packages
 When you use the type pattern, please make sure to fully qualify all types, or use an asterisk to shorten the package name. Leaving out the packages will otherwise not lead to the expected result.
 
-For example, this will **not exclude** anything:
+For example, this will **not exclude** anything (unless there is a "String" class in the default package):
 ```java
 @GeneratePojoBuilder(excludeProperties = "*:String")
 public class Contact {
