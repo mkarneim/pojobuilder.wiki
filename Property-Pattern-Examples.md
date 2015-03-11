@@ -1,0 +1,81 @@
+The **property pattern** is part of the feature described in ["Support explicit inclusion/exlusion of properties" #96](https://github.com/mkarneim/pojobuilder/issues/96).
+
+#### Pattern Syntax
+`<name pattern>[:<type pattern>]`
+
+where `<name pattern>` and `<type pattern>` are used to match the property's name and type.
+The pattern syntaxt is some poor-man's regex allowing an asterisk `*` to match any character,
+
+For example:
+`*name` would match `surname`, `lastname`, `firstname`, but not `email`.
+And
+`url:java.lang.String` would match `String url`, but not `URL url`.
+
+Here are some more examples that show, how to use the property pattern.
+
+#### Explicit Inclusion
+Enumerate the property names to define which properties to include explicitly.
+```java
+@GeneratePojoBuilder(includeProperties = {"firstname","surname"})
+public class Contact {
+  public String firstname;
+  public String surname;
+  public String email;
+}
+```
+This generates a builder having only `firstname` and `surname` as properties, but not `email`.
+
+#### Explicit Inclusion with Wildcards
+Or, shorter, using a wildcard.
+```java
+@GeneratePojoBuilder(includeProperties = "*name")
+public class Contact {
+  public String firstname;
+  public String surname;
+  public String email;
+}
+```
+Again this generates a builder having only `firstname` and `surname` as properties.
+
+#### Explicit Exclusion
+The same result from the example above could be achived by excluding the unwanted properties explicitly.
+```java
+@GeneratePojoBuilder(excludeProperties = "email")
+public class Contact {
+  public String firstname;
+  public String surname;
+  public String email;
+}
+```
+This generates a builder having only `firstname` and `surname` as properties, but not `email`.
+
+#### Matching Types Exclusion
+Use the optional type pattern to match properties by type:
+
+```java
+@GeneratePojoBuilder(excludeProperties = "*:java.lang.String[]")
+public class Contact {
+  public String firstname;
+  public String surname;
+  public String email;
+  public String[] notes;
+  public String[] skills;
+}
+```
+This generates a builder having only `firstname`, `surname`, and `email` as properties, but not `skills` and `notes`.
+
+#### Matching Types Inclusions
+This also works with inclusion.
+
+```java
+@GeneratePojoBuilder(includeProperties = "*:java.lang.String")
+public class Contact {
+  public String firstname;
+  public String surname;
+  public String email;
+  public String[] notes;
+  public String[] skills;
+}
+```
+This generates a builder having only `firstname`, `surname`, and `email` as properties, but not `skills` and `notes`.
+
