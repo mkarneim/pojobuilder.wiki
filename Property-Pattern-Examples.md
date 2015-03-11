@@ -1,6 +1,7 @@
 The **property pattern** is part of the feature described in ["Support explicit inclusion/exlusion of properties" #96](https://github.com/mkarneim/pojobuilder/issues/96).
 
 #### Pattern Syntax
+The syntax of the property pattern is
 `<name pattern>[:<type pattern>]`
 
 where `<name pattern>` and `<type pattern>` are used to match the property's name and type.
