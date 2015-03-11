@@ -50,6 +50,19 @@ public class Contact {
 ```
 This generates a builder having only `firstname` and `surname` as properties, but not `email`.
 
+#### Combining Inclusion and Exclusion
+Of course you could also combine inclusion and exclusion.
+```java
+@GeneratePojoBuilder(includeProperties = "*name", excludeProperties = "middlename")
+public class Contact {
+  public String firstname;
+  public String middlename;
+  public String surname;
+  public String email;
+}
+```
+This generates a builder having only `firstname` and `surname` as properties, but not `middlename` and `email`.
+
 #### Matching Types Exclusion
 Use the optional type pattern to match properties by type:
 
