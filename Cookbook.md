@@ -3,3 +3,4 @@ Here you find some hints about how you could use the PojoBuilder generator.
 * [[Using builders within builders]].
 * Write your own [[Domain-specific language]] that helps you to create pojos.
 * [[Combining PojoBuilder and Google AutoValue]]
+* [[Property Pattern Examples]]
