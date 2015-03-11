@@ -29,7 +29,6 @@ public class Contact {
 This generates a builder having only `firstname` and `surname` as properties, but not `email`.
 
 #### Explicit Inclusion with Wildcards
-Or, shorter, using a wildcard.
 ```java
 @GeneratePojoBuilder(includeProperties = "*name")
 public class Contact {
