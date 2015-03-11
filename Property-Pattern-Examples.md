@@ -8,11 +8,11 @@ where `<name pattern>` and `<type pattern>` are used to match the property's nam
 The pattern syntax is some poor-man's regex allowing an asterisk `*` to match any character.
 
 For example:
-`*name` would match `surname`, `lastname`, `firstname`, but not `email`.
+`*name` would match `surname`, `lastname`, and `firstname`, but not `email`.
 And
-`url:java.lang.String` would match `String url`, but not `URL url`.
+`url:java.lang.String` would match `String url` but not `URL url`.
 
-Here are some more examples that show, how to use the property pattern.
+Here are some more examples that show how to use the property pattern.
 
 #### Explicit Inclusion
 Enumerate the property names to define which properties to include explicitly.
