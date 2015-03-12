@@ -1,10 +1,8 @@
-The **property pattern** is part of the feature described in ["Support explicit inclusion/exlusion of properties" #96](https://github.com/mkarneim/pojobuilder/issues/96).
+The **property pattern** is part of the feature described in ["Support explicit inclusion/exlusion of properties" #96](https://github.com/mkarneim/pojobuilder/issues/96). It is used to select the pojo's properties that should be included or excluded from the generated builder.
 
 The *property pattern* consists of a *name pattern* followed by an optional *type pattern*.  
-The syntax is `<name pattern>[:<type pattern>].` The pattern supports the asterisk `*`
-wildcard character that matches any character sequence. 
 
-#### Pattern Syntax
+#### Syntax
 The syntax of the property pattern is
 `<name pattern>[:<type pattern>]`
 
