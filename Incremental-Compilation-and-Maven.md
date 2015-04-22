@@ -32,4 +32,4 @@ Since this is not what you want, you might want to disable the annotation proces
     </plugins>
   </build>
 ```
-After this change it's suffifient to execute ```mvn compile``` in order to get incremental code generation.
+After this change it's sufficient to execute ```mvn compile``` in order to get incremental code generation.
