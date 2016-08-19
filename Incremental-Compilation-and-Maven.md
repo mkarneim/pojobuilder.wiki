@@ -1,6 +1,6 @@
 There is a known issue with Maven and annotation processors.
 
-Repleatedly invoking ```mvn compile``` after small code changes is not always calling the annotation processors correctly. Instead you are forced do to a ```mvn clean compile``` to make sure that the sources will be generated completely.
+Repleatedly invoking ```mvn compile``` after small code changes is not always calling annotation processors correctly. Instead you are forced to do a ```mvn clean compile``` in order to make sure that the sources will be generated completely.
 
 Since this is not what you want, you might want to disable the annotation processing in the ```maven-compiler-plugin``` and use the ```maven-processor-plugin``` instead:
 
