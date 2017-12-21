@@ -17,7 +17,7 @@ public class PojoFactory {
   }
 
   @GeneratePojoBuilder
-  public static Order newCustomer(String name, String address) {
+  public static Customer newCustomer(String name, String address) {
     return new Customer(name, address);
   }
 }
