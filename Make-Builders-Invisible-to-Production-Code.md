@@ -1,4 +1,4 @@
-I often read and hear that PojoBuilder is not that great for generating test data because it seemingly pollutes production code.
+I often hear and sometimes read that PojoBuilder is not that great for generating test data because it seemingly pollutes production code.
 
 The following reasons are given:
 1.  PB requires modification of production code because of the ```@GeneratePojoBuilder``` annotation, which has to be placed on the production classes.
