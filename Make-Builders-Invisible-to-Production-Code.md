@@ -23,4 +23,4 @@ public class PojoFactory {
   }
 }
 ```
-While maintaining such a class is a small overhead, this ensures that the generated builders become part of your test class tree only and therefore are not visible to nor accessible by production code by any means.
+While maintaining such a class is a small overhead, this ensures that the generated builders become part of your test class tree only and therefore are not accessible by production code by any means.
