@@ -18,8 +18,9 @@ public class PojoFactory {
 
   @GeneratePojoBuilder
   public static Customer newCustomer(String name, String address) {
+    // this is an example with mandatory constructor parameters
     return new Customer(name, address);
   }
 }
 ```
-This ensures that the generated builders become part of your test class tree and therefore are not visible to nor accessible by production code by any means.
+While maintaining such a class is a small overhead, this ensures that the generated builders become part of your test class tree only and therefore are not visible to nor accessible by production code by any means.
