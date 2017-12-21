@@ -12,12 +12,12 @@ While it can be discussed if it really is that bad that test code has influence 
 ```java
 public class PojoFactory {
   @GeneratePojoBuilder
-  public Order newOrder() {
+  public static Order newOrder() {
     return new Order();
   }
 
   @GeneratePojoBuilder
-  public Order newCustomer(String name, String address) {
+  public static Order newCustomer(String name, String address) {
     return new Customer(name, address);
   }
 }
