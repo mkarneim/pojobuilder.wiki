@@ -2,7 +2,7 @@ I often read and hear that PojoBuilder is not that great for generating test dat
 
 The following reasons are given:
 1.  PB requires modification of production code because of the ```@GeneratePojoBuilder``` annotation, which has to be placed on the production classes.
-2.  PB stores the generated builder classes into the production class tree, so that they are accessibly not only by test code but also by production code.
+2.  PB stores the generated builder classes into the production class tree, hence they are accessibly not only by test code but also by production code.
 
 While it can be discussed if it really is that bad that test code has influence on production code, those specific reasons are not compelling.
 
