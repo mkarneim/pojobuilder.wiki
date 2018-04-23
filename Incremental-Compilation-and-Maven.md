@@ -33,3 +33,20 @@ Since this is not what you want, you might want to disable the annotation proces
   </build>
 ```
 After this change it's sufficient to execute ```mvn compile``` in order to get incremental code generation.
+
+
+**EDIT:**
+According to [this post from elucash](https://github.com/mkarneim/pojobuilder/issues/71#issuecomment-124873445) there is another option, which enables incremental compilation directly on the maven-compiler-plugin.
+```xml
+<plugin>
+  <groupId>org.apache.maven.plugins</groupId>
+  <artifactId>maven-compiler-plugin</artifactId>
+  <version>3.3</version>
+  <configuration>
+    <compilerVersion>1.8</compilerVersion>
+    <source>1.8</source>
+    <target>1.8</target>
+    <useIncrementalCompilation>false</useIncrementalCompilation>
+  </configuration>
+</plugin>
+```
