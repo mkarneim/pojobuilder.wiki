@@ -46,7 +46,7 @@ According to [this post from elucash](https://github.com/mkarneim/pojobuilder/is
     <compilerVersion>1.8</compilerVersion>
     <source>1.8</source>
     <target>1.8</target>
-    <useIncrementalCompilation>false</useIncrementalCompilation>
+    <useIncrementalCompilation>true</useIncrementalCompilation>
   </configuration>
 </plugin>
 ```
