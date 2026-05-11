@@ -32,7 +32,7 @@ This tells PB that the generated `RecipientBuilder` should implement the `Builde
 
 Repeat this for every pojo in your code.
 
-See [Builder.java] (https://github.com/mkarneim/pojobuilder/blob/master/src/testdata/java/samples/Builder.java), [Recipient.java] (https://github.com/mkarneim/pojobuilder/blob/master/src/testdata/java/samples/Recipient.java), and [Address.java] (https://github.com/mkarneim/pojobuilder/blob/master/src/testdata/java/samples/Address.java) for more information.
+See [Builder.java](https://github.com/mkarneim/pojobuilder/blob/master/src/testdata/java/samples/Builder.java), [Recipient.java](https://github.com/mkarneim/pojobuilder/blob/master/src/testdata/java/samples/Recipient.java), and [Address.java](https://github.com/mkarneim/pojobuilder/blob/master/src/testdata/java/samples/Address.java) for more information.
 
 After that you have the choice to set the pojo's properties using either
 * the concrete value objects
